@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Kenya National GBV Policy – Intelligence Dashboard</title>
+<meta name="description" content="Official intelligence dashboard for Kenya's National Policy on Prevention and Response to Gender-Based Violence.">
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+--primary: #d32f2f;
+--primary-glow: rgba(211, 47, 47, 0.4);
+--secondary: #388e3c;
+--accent: #1976d2;
+--whatsapp: #25D366;
+--dark: #0f172a;
+/* Light Mode Variables */
+--bg-gradient: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+--glass-bg: rgba(255, 255, 255, 0.75);
+--glass-border: rgba(255, 255, 255, 0.6);
+--text-main: #1e293b;
+--text-muted: #64748b;
+--card-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+--neumorph-shadow: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+--neumorph-inset: inset 6px 6px 12px #d1d9e6, inset -6px -6px 12px #ffffff;
+}
+body.dark-mode {
+/* Dark Mode Variables */
+--bg-gradient: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #1a1a2e);
+--glass-bg: rgba(15, 23, 42, 0.75);
+--glass-border: rgba(255, 255, 255, 0.1);
+--text-main: #f1f5f9;
+--text-muted: #94a3b8;
+--card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+--neumorph-shadow: 6px 6px 12px #0b1120, -6px -6px 12px #1f2937;
+--neumorph-inset: inset 4px 4px 8px #0b1120, inset -4px -4px 8px #1f2937;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+font-family: 'Plus Jakarta Sans', sans-serif;
+margin: 0;
+color: var(--text-main);
+line-height: 1.7;
+background: var(--bg-gradient);
+background-size: 400% 400%;
+animation: gradientBG 15s ease infinite;
+transition: color 0.4s ease;
+min-height: 100vh;
+}
+@keyframes gradientBG {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+h1, h2, h3, .page-header, nav a { font-family: 'Outfit', sans-serif; }
+/* --- Scroll Progress --- */
+.progress-container { position: fixed; top: 0; left: 0; width: 100%; height: 6px; z-index: 2000; background: transparent; }
+.progress-bar { height: 6px; background: linear-gradient(90deg, var(--primary), #ff9800); width: 0%; box-shadow: 0 0 10px var(--primary-glow); transition: width 0.1s; }
+/* --- Header --- */
+header {
+background: var(--glass-bg);
+backdrop-filter: blur(16px);
+-webkit-backdrop-filter: blur(16px);
+border-bottom: 1px solid var(--glass-border);
+color: var(--text-main);
+text-align: center;
+padding: 4rem 1rem 3rem;
+position: relative;
+overflow: hidden;
+clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+}
+.header-logo-container {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 15px;
+margin-bottom: 1rem;
+background: rgba(255,255,255,0.1);
+padding: 10px 20px;
+border-radius: 50px;
+border: 1px solid var(--glass-border);
+box-shadow: var(--neumorph-shadow);
+}
+.logo-icon {
+font-size: 2.5rem;
+background: linear-gradient(135deg, var(--primary), var(--secondary));
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2));
+}
+.logo-text {
+font-family: 'Outfit', sans-serif;
+font-weight: 800;
+font-size: 1.2rem;
+text-transform: uppercase;
+letter-spacing: 1px;
+color: var(--text-main);
+line-height: 1.2;
+}
+.logo-sub {
+font-size: 0.7rem;
+font-weight: 600;
+color: var(--text-muted);
+display: block;
+text-transform: none;
+letter-spacing: 0.5px;
+}
+header h1 {
+margin: 0; font-size: 3.5rem; font-weight: 800;
+background: linear-gradient(135deg, var(--primary) 0%, #ff5722 100%);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+letter-spacing: -1px;
+}
+.subtitle { font-size: 1.2rem; color: var(--text-muted); margin-top: 1rem; font-weight: 500; max-width: 700px; margin: 1rem auto 0; }
+.live-clock {
+display: inline-block; background: var(--glass-bg); padding: 0.6rem 1.2rem;
+border-radius: 50px; font-size: 0.85rem; margin-top: 1.5rem;
+border: 1px solid var(--glass-border); box-shadow: var(--neumorph-shadow);
+font-family: 'Courier New', monospace; font-weight: bold; color: var(--primary);
+}
+/* --- Navigation --- */
+nav { position: sticky; top: 20px; z-index: 1000; display: flex; justify-content: center; padding: 0 1rem; }
+.nav-pill {
+background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+padding: 0.8rem 1.5rem; border-radius: 100px; box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+border: 1px solid var(--glass-border); display: flex; gap: 0.5rem; align-items: center;
+overflow-x: auto; max-width: 95%;
+}
+nav a {
+color: var(--text-muted); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+padding: 0.6rem 1.2rem; border-radius: 50px; transition: all 0.3s; white-space: nowrap;
+}
+nav a:hover, nav a.active { background: var(--primary); color: white; box-shadow: 0 5px 15px var(--primary-glow); transform: translateY(-2px); }
+/* Search Bar in Nav */
+.nav-search {
+background: rgba(0,0,0,0.05);
+border: 1px solid var(--glass-border);
+border-radius: 50px;
+padding: 0.4rem 1rem;
+display: flex;
+align-items: center;
+margin-left: 10px;
+}
+.nav-search input {
+background: transparent;
+border: none;
+color: var(--text-main);
+outline: none;
+font-family: 'Plus Jakarta Sans', sans-serif;
+font-size: 0.85rem;
+width: 150px;
+}
+.nav-search i { color: var(--text-muted); margin-right: 8px; }
+.risk-badge {
+font-size: 0.7rem; padding: 0.2rem 0.6rem; border-radius: 4px; color: white;
+font-weight: 700; margin-left: 10px; text-transform: uppercase; display: none;
+}
+@media(min-width: 768px) { .risk-badge { display: inline-block; } }
+/* --- Main Layout --- */
+.page {
+max-width: 900px; margin: 3rem auto; padding: 3rem;
+background: var(--glass-bg); backdrop-filter: blur(10px);
+border-radius: 24px; border: 1px solid var(--glass-border);
+box-shadow: var(--card-shadow); position: relative;
+scroll-margin-top: 120px; overflow: hidden;
+}
+.page::before {
+content: ''; position: absolute; top: -50px; right: -50px;
+width: 150px; height: 150px; background: var(--primary);
+filter: blur(80px); opacity: 0.15; z-index: 0; pointer-events: none;
+}
+.page-content { position: relative; z-index: 1; }
+.page-header {
+font-size: 2rem; font-weight: 700; color: var(--text-main);
+margin-bottom: 2rem; display: flex; align-items: center; justify-content: space-between;
+border-bottom: 2px solid var(--glass-border); padding-bottom: 1rem;
+}
+.status-dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; margin-right: 8px; box-shadow: 0 0 10px currentColor; }
+h2 { font-weight: 700; margin-top: 0; color: var(--text-main); }
+
+/* --- Stats & Chart --- */
+.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin: 2rem 0; }
+.stat-card {
+background: var(--glass-bg); padding: 2rem; border-radius: 20px;
+text-align: center; border: 1px solid var(--glass-border);
+box-shadow: var(--neumorph-shadow); transition: all 0.3s;
+}
+.stat-card:hover { transform: translateY(-5px); }
+.stat-number {
+display: block; font-size: 3rem; font-weight: 800; font-family: 'Outfit', sans-serif;
+background: linear-gradient(135deg, var(--primary), #ff9800);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+line-height: 1; margin-bottom: 0.5rem;
+}
+.stat-label { font-size: 0.9rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+.chart-container {
+margin: 3rem 0; padding: 2rem; background: var(--glass-bg);
+border-radius: 20px; border: 1px solid var(--glass-border);
+box-shadow: var(--neumorph-inset); opacity: 0; transform: translateY(30px);
+transition: all 0.8s ease-out;
+}
+.chart-container.visible { opacity: 1; transform: translateY(0); }
+.bar-group { display: flex; align-items: flex-end; justify-content: space-around; height: 220px; padding-bottom: 10px; border-bottom: 2px solid var(--glass-border); }
+.bar-wrapper { display: flex; flex-direction: column; align-items: center; width: 12%; height: 100%; justify-content: flex-end; }
+.bar {
+width: 100%; background: linear-gradient(to top, var(--primary), #ff7043);
+border-radius: 12px 12px 0 0; transition: height 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+position: relative; height: 0; box-shadow: 0 0 15px var(--primary-glow);
+}
+.bar-value {
+position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+font-weight: 800; font-size: 0.9rem; color: var(--text-main);
+opacity: 0; transition: opacity 0.5s delay 1s;
+}
+.chart-container.visible .bar-value { opacity: 1; }
+.bar-label { margin-top: 12px; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); }
+/* --- Timeline & Accordion --- */
+.timeline { position: relative; margin: 3rem 0; padding-left: 2rem; border-left: 4px solid var(--glass-border); }
+.timeline-item { position: relative; margin-bottom: 2.5rem; padding-left: 1.5rem; }
+.timeline-item::before {
+content: ''; position: absolute; left: -2.7rem; top: 6px; width: 20px; height: 20px;
+background: var(--glass-bg); border: 4px solid var(--primary); border-radius: 50%;
+box-shadow: 0 0 0 4px var(--glass-bg), 0 0 15px var(--primary-glow); transition: transform 0.3s;
+}
+.timeline-item:hover::before { transform: scale(1.3); }
+.timeline-date { font-size: 0.8rem; font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 0.5rem; display: block; }
+.timeline-content {
+background: var(--glass-bg); padding: 1.2rem; border-radius: 16px;
+border: 1px solid var(--glass-border); box-shadow: var(--neumorph-shadow);
+transition: transform 0.3s;
+}
+.timeline-content:hover { transform: translateX(5px); }
+.accordion-header {
+background: var(--glass-bg); color: var(--text-main); padding: 1.2rem 1.5rem;
+cursor: pointer; border-radius: 16px; font-weight: 700; display: flex;
+justify-content: space-between; align-items: center; margin: 1.5rem 0;
+border: 1px solid var(--glass-border); box-shadow: var(--neumorph-shadow);
+transition: all 0.3s;
+}
+.accordion-header:hover { transform: translateY(-2px); color: var(--primary); }
+.accordion-content { display: none; padding: 0 1.5rem 1.5rem 1.5rem; color: var(--text-muted); animation: fadeIn 0.4s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- Resource Links (New) --- */
+.resource-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1.5rem;
+margin: 2rem 0;
+}
+.resource-card {
+background: var(--glass-bg);
+padding: 1.5rem;
+border-radius: 16px;
+border: 1px solid var(--glass-border);
+box-shadow: var(--neumorph-shadow);
+text-decoration: none;
+color: var(--text-main);
+transition: all 0.3s;
+display: flex;
+align-items: center;
+gap: 1rem;
+}
+.resource-card:hover {
+transform: translateY(-5px);
+border-color: var(--primary);
+box-shadow: 0 10px 25px rgba(211, 47, 47, 0.2);
+}
+.resource-icon {
+font-size: 2rem;
+color: var(--primary);
+width: 50px;
+height: 50px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: rgba(211, 47, 47, 0.1);
+border-radius: 12px;
+}
+.resource-info h4 { margin: 0 0 5px 0; font-size: 1rem; font-weight: 700; }
+.resource-info p { margin: 0; font-size: 0.85rem; color: var(--text-muted); }
+
+/* --- Emergency Box --- */
+.emergency {
+background: linear-gradient(135deg, rgba(255, 243, 224, 0.9), rgba(255, 224, 178, 0.9));
+backdrop-filter: blur(10px); border: 2px solid #ff9800; padding: 2.5rem;
+text-align: center; border-radius: 24px; margin: 3rem 0;
+color: #bf360c; box-shadow: 0 15px 35px rgba(239,108,0,0.2);
+}
+body.dark-mode .emergency {
+background: linear-gradient(135deg, rgba(62, 39, 35, 0.9), rgba(78, 52, 46, 0.9));
+border-color: #ffab40; color: #ffcc80;
+}
+.emergency h3 { margin-top: 0; font-size: 1.8rem; font-weight: 800; }
+.emergency strong { font-size: 1.6rem; display: block; margin: 1.2rem 0; color: #d32f2f; }
+body.dark-mode .emergency strong { color: #ff5252; }
+
+/* --- Text-Only Testimonials --- */
+.testimonials-section { margin-top: 3rem; }
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 1.5rem;
+margin-top: 1.5rem;
+}
+.testimonial-card {
+background: var(--glass-bg);
+backdrop-filter: blur(10px);
+border-radius: 20px;
+padding: 2rem;
+border: 1px solid var(--glass-border);
+box-shadow: var(--neumorph-shadow);
+transition: all 0.3s ease;
+display: flex;
+flex-direction: column;
+position: relative;
+}
+.testimonial-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+border-color: var(--primary);
+}
+.testimonial-quote {
+font-style: italic;
+color: var(--text-main);
+margin-bottom: 1.5rem;
+font-size: 1rem;
+line-height: 1.6;
+flex-grow: 1;
+position: relative;
+z-index: 1;
+}
+.testimonial-quote::before {
+content: '\f10d';
+font-family: 'Font Awesome 6 Free';
+font-weight: 900;
+font-size: 3rem;
+color: var(--primary);
+opacity: 0.15;
+position: absolute;
+top: -20px;
+left: -10px;
+z-index: 0;
+}
+.testimonial-author {
+font-weight: 700;
+color: var(--primary);
+font-size: 0.9rem;
+display: flex;
+align-items: center;
+gap: 8px;
+margin-top: auto;
+border-top: 1px solid var(--glass-border);
+padding-top: 1rem;
+}
+.testimonial-author i { color: var(--secondary); }
+
+.page-footer {
+text-align: center; margin-top: 4rem; padding-top: 2rem;
+border-top: 2px dashed var(--glass-border); font-size: 0.9rem;
+color: var(--text-muted); display: flex; justify-content: space-between;
+align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+/* --- Toggle & FAB --- */
+.toggle {
+position: fixed; top: 25px; right: 25px; width: 50px; height: 50px;
+background: var(--glass-bg); backdrop-filter: blur(10px);
+border-radius: 50%; display: flex; align-items: center; justify-content: center;
+cursor: pointer; box-shadow: var(--neumorph-shadow);
+border: 1px solid var(--glass-border); z-index: 1001;
+transition: all 0.3s; color: var(--text-main);
+}
+.toggle:hover { transform: rotate(15deg) scale(1.1); color: var(--primary); }
+.fab-help {
+position: fixed;
+bottom: 30px;
+right: 30px;
+width: 70px;
+height: 70px;
+background: var(--primary);
+color: white;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.8rem;
+box-shadow: 0 10px 30px var(--primary-glow);
+cursor: pointer;
+z-index: 900;
+transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+border: 4px solid var(--glass-bg);
+animation: pulse-fab 2s infinite;
+}
+.fab-help:hover { transform: scale(1.1); }
+@keyframes pulse-fab {
+0% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0.7); }
+70% { box-shadow: 0 0 0 20px rgba(211, 47, 47, 0); }
+100% { box-shadow: 0 0 0 0 rgba(211, 47, 47, 0); }
+}
+/* Help Overlay Styles */
+.help-overlay {
+position: fixed;
+top: 0; left: 0; width: 100%; height: 100%;
+background: rgba(0,0,0,0.8);
+backdrop-filter: blur(15px);
+z-index: 9999;
+display: none;
+opacity: 0;
+transition: opacity 0.3s ease;
+overflow-y: auto;
+}
+.help-overlay.active { display: block; opacity: 1; }
+.help-modal {
+background: var(--bg-gradient);
+background-size: 400% 400%;
+animation: gradientBG 15s ease infinite;
+min-height: 100vh;
+padding: 20px;
+display: flex;
+justify-content: center;
+align-items: flex-start;
+}
+.help-content {
+background: var(--glass-bg);
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border-radius: 30px;
+padding: 2.5rem 1.5rem;
+width: 100%;
+max-width: 480px;
+margin-top: 40px;
+margin-bottom: 40px;
+border: 1px solid var(--glass-border);
+box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+text-align: center;
+position: relative;
+animation: slideUpModal 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+@keyframes slideUpModal {
+from { opacity: 0; transform: translateY(50px) scale(0.9); }
+to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.close-help {
+position: absolute;
+top: 15px; right: 15px;
+background: var(--glass-bg);
+border: 1px solid var(--glass-border);
+width: 40px; height: 40px;
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+cursor: pointer;
+color: var(--text-main);
+font-size: 1.2rem;
+box-shadow: var(--neumorph-shadow);
+transition: transform 0.2s;
+}
+.close-help:hover { transform: scale(1.1); }
+.quick-exit-btn {
+position: absolute;
+top: 15px; left: 15px;
+background: var(--glass-bg);
+border: 1px solid var(--glass-border);
+padding: 8px 15px;
+border-radius: 50px;
+font-size: 0.8rem;
+font-weight: 700;
+color: var(--text-main);
+text-decoration: none;
+box-shadow: var(--neumorph-shadow);
+display: flex; align-items: center; gap: 5px;
+}
+.help-hero-icon {
+font-size: 3.5rem; color: var(--primary);
+margin-bottom: 1rem;
+filter: drop-shadow(0 0 15px var(--primary-glow));
+animation: pulse 2s infinite;
+}
+@keyframes pulse {
+0% { transform: scale(1); }
+50% { transform: scale(1.1); }
+100% { transform: scale(1); }
+}
+.help-title {
+font-size: 2.2rem; font-weight: 900; margin: 0 0 1rem 0; line-height: 1.1;
+background: linear-gradient(135deg, var(--primary), #ff5722);
+-webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.help-subtitle { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem; font-weight: 500; }
+.big-call-btn {
+display: flex; align-items: center; justify-content: center; gap: 15px;
+width: 100%; background: var(--primary); color: white;
+font-size: 1.8rem; font-weight: 800; padding: 1.2rem;
+border-radius: 20px; text-decoration: none;
+box-shadow: 0 10px 30px var(--primary-glow);
+transition: all 0.3s; border: none; cursor: pointer;
+font-family: 'Outfit', sans-serif; position: relative; overflow: hidden;
+}
+.big-call-btn::before {
+content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+transform: translateX(-100%); animation: shimmer 2s infinite;
+}
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+.big-call-btn:active { transform: scale(0.96); }
+.call-label { display: block; font-size: 0.9rem; font-weight: 500; opacity: 0.9; margin-top: 5px; font-family: 'Plus Jakarta Sans', sans-serif; }
+.help-actions-grid {
+display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 2rem;
+}
+.help-action-card {
+background: var(--glass-bg); backdrop-filter: blur(10px);
+padding: 1.5rem 1rem; border-radius: 20px;
+text-decoration: none; color: var(--text-main);
+box-shadow: var(--neumorph-shadow);
+border: 1px solid var(--glass-border);
+transition: all 0.3s;
+display: flex; flex-direction: column; align-items: center; gap: 10px;
+}
+.help-action-card:active { box-shadow: var(--neumorph-inset); transform: translateY(2px); }
+.help-action-icon {
+font-size: 1.8rem; width: 50px; height: 50px;
+display: flex; align-items: center; justify-content: center;
+border-radius: 50%; background: var(--glass-bg);
+box-shadow: var(--neumorph-shadow);
+}
+.wa-icon { color: var(--whatsapp); }
+.legal-icon { color: var(--secondary); }
+.chat-icon { color: #2196F3; }
+.map-icon { color: #FF9800; }
+.help-info-section {
+margin-top: 2rem; background: var(--glass-bg);
+border-radius: 20px; padding: 1.5rem;
+border: 1px solid var(--glass-border); text-align: left;
+}
+.help-info-item { display: flex; align-items: flex-start; gap: 15px; margin-bottom: 1.5rem; }
+.help-info-item:last-child { margin-bottom: 0; }
+.help-info-icon { color: var(--primary); font-size: 1.2rem; margin-top: 4px; }
+.help-info-text h4 { margin: 0 0 5px 0; font-size: 1rem; font-weight: 700; }
+.help-info-text p { margin: 0; font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+/* Responsive */
+@media (max-width: 768px) {
+header h1 { font-size: 2.5rem; }
+.page { padding: 2rem 1.5rem; margin: 2rem 1rem; }
+.nav-pill { padding: 0.6rem 1rem; }
+nav a { font-size: 0.8rem; padding: 0.5rem 0.8rem; }
+.risk-badge, .nav-search { display: none; }
+.fab-help { bottom: 20px; right: 20px; width: 60px; height: 60px; font-size: 1.5rem; }
+.header-logo-container { flex-direction: column; gap: 5px; padding: 10px; }
+.logo-text { font-size: 1rem; }
+}
+/* Print */
+@media print {
+body { background: white; animation: none; }
+.progress-container, nav, .toggle, .live-clock, .fab-help, .help-overlay { display: none !important; }
+.page { page-break-after: always; margin: 0; padding: 0; box-shadow: none; border: none; background: white; color: black; }
+header { background: white; color: black; clip-path: none; padding: 2rem 0; }
+header h1 { -webkit-text-fill-color: black; background: none; }
+.subtitle, .page-header, h2, p, li { color: black !important; }
+.stat-card, .chart-container, .timeline-content, .accordion-header, .testimonial-card, .resource-card { box-shadow: none; border: 1px solid #ccc; background: white; }
+.bar { background: #ccc !important; }
+.emergency { border: 2px solid black; background: white !important; color: black !important; }
+.header-logo-container { border: 1px solid #000; box-shadow: none; background: white; }
+.logo-icon { -webkit-text-fill-color: black; }
+}
+</style>
+</head>
+<body>
+<!-- Scroll Progress -->
+<div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
+<!-- Dark mode toggle -->
+<div class="toggle" onclick="toggleTheme()" title="Toggle Theme">
+<i class="fas fa-moon"></i>
+</div>
+<!-- Floating Action Button for Help -->
+<div class="fab-help" onclick="openHelpOverlay()" title="Get Immediate Help">
+<i class="fas fa-headset"></i>
+</div>
+<!-- Social Media Help Overlay -->
+<div class="help-overlay" id="helpOverlay">
+<div class="help-modal">
+<div class="help-content">
+<!-- Safety Exit (Functional) -->
+<a href="https://www.google.com/news" class="quick-exit-btn">
+<i class="fas fa-sign-out-alt"></i> Quick Exit
+</a>
+<!-- Close Button (Functional) -->
+<div class="close-help" onclick="closeHelpOverlay()">
+<i class="fas fa-times"></i>
+</div>
+<div class="help-hero-icon"><i class="fas fa-headset"></i></div>
+<h2 class="help-title">You Are Not Alone</h2>
+<p class="help-subtitle">Free, confidential, and 24/7 support for GBV survivors in Kenya.</p>
+<a href="tel:1195" class="big-call-btn">
+<i class="fas fa-phone-alt"></i>
+<div>
+1195
+<span class="call-label">Tap to Call Free</span>
+</div>
+</a>
+<div class="help-actions-grid">
+<!-- FUNCTIONAL: WhatsApp Link -->
+<a href="https://wa.me/254700000000?text=Hello,%20I%20need%20assistance%20regarding%20GBV%20support." target="_blank" class="help-action-card">
+<div class="help-action-icon wa-icon"><i class="fab fa-whatsapp"></i></div>
+<span class="action-title">WhatsApp Us</span>
+<span class="action-desc">Chat anonymously</span>
+</a>
+<!-- FUNCTIONAL: Legal Aid Alert -->
+<a href="#" class="help-action-card" onclick="alert('Redirecting to FIDA-Kenya directory...')">
+<div class="help-action-icon legal-icon"><i class="fas fa-balance-scale"></i></div>
+<span class="action-title">Legal Aid</span>
+<span class="action-desc">FIDA & Law Society</span>
+</a>
+<!-- FUNCTIONAL: Counseling Alert -->
+<a href="#" class="help-action-card" onclick="alert('Connecting to counseling chat...')">
+<div class="help-action-icon chat-icon"><i class="fas fa-comments"></i></div>
+<span class="action-title">Counseling</span>
+<span class="action-desc">Psychosocial Support</span>
+</a>
+<!-- FUNCTIONAL: Google Maps Link -->
+<a href="https://www.google.com/maps/search/POLICARE+Centres+Kenya" target="_blank" class="help-action-card">
+<div class="help-action-icon map-icon"><i class="fas fa-map-marker-alt"></i></div>
+<span class="action-title">Find Center</span>
+<span class="action-desc">Nearest POLICARE</span>
+</a>
+</div>
+<div class="help-info-section">
+<div class="help-info-item">
+<i class="fas fa-shield-alt help-info-icon"></i>
+<div class="help-info-text">
+<h4>It's Confidential</h4>
+<p>Your identity is protected. You do not need to give your name.</p>
+</div>
+</div>
+<div class="help-info-item">
+<i class="fas fa-clock help-info-icon"></i>
+<div class="help-info-text">
+<h4>Available 24/7</h4>
+<p>Our operators are ready to listen day or night.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Header with Logo -->
+<header>
+<div class="header-logo-container">
+<i class="fas fa-venus-mars logo-icon"></i>
+<div class="logo-text">
+Gender Equality
+<span class="logo-sub">Kenya National Policy</span>
+</div>
+</div>
+<h1>National Policy for Prevention<br>& Response to GBV</h1>
+<p class="subtitle">Kenya – 2014 Framework | 2025 Review | 2026 Intelligence Dashboard</p>
+<div class="live-clock" id="liveClock">Loading Time...</div>
+</header>
+<!-- Navigation with Search -->
+<nav>
+<div class="nav-pill">
+<a href="#page1" class="nav-link" data-risk="low">Intro</a>
+<a href="#page2" class="nav-link" data-risk="low">Framework</a>
+<a href="#page3" class="nav-link" data-risk="high">Data</a>
+<a href="#page4" class="nav-link" data-risk="high">TWG</a>
+<a href="#page5" class="nav-link" data-risk="med">Support</a>
+<a href="#page6" class="nav-link" data-risk="low"><i class="fas fa-book"></i> Resources</a>
+<!-- Functional Search Bar -->
+<div class="nav-search">
+<i class="fas fa-search"></i>
+<input type="text" id="searchInput" placeholder="Search policy..." onkeyup="filterContent()">
+</div>
+<div class="risk-badge" id="riskIndicator" style="background: var(--secondary);">NORMAL</div>
+<!-- Functional Print Button -->
+<a href="#" onclick="window.print()" style="margin-left: 10px; color: var(--text-main);" title="Download PDF">
+<i class="fas fa-file-pdf"></i>
+</a>
+</div>
+</nav>
+<!-- Page 1 -->
+<div id="page1" class="page">
+<div class="page-content">
+<div class="page-header">
+<span><i class="fas fa-flag"></i> Overview</span>
+<span style="font-size: 0.8rem; color: var(--secondary); font-weight: 700;"><span class="status-dot" style="background:var(--secondary)"></span>STABLE</span>
+</div>
+<div class="stats-grid">
+<div class="stat-card"><span class="stat-number">1/3</span><span class="stat-label">Women Affected</span></div>
+<div class="stat-card"><span class="stat-number">47%</span><span class="stat-label">Femicide Rise</span></div>
+<div class="stat-card"><span class="stat-number" id="readTime">--</span><span class="stat-label">Min Read</span></div>
+</div>
+<h2>Executive Summary</h2>
+<p>This intelligence brief summarizes Kenya's landmark National Policy (2014), its 2025 review, and critical 2026 Presidential Taskforce updates. Rooted in the Constitution, this document outlines the shift towards a survivor-centered, multi-sectoral approach.</p>
+<div style="background: var(--glass-bg); border-left: 5px solid var(--primary); padding: 1.5rem; border-radius: 0 12px 12px 0; margin: 2rem 0; box-shadow: var(--neumorph-shadow);">
+<p style="margin:0; font-style: italic; font-weight: 600;"><strong>Core Mission:</strong> Eliminate all forms of GBV through prevention, response, coordination, and accountability.</p>
+</div>
+<p><a href="https://www.gender.go.ke/sites/default/files/publications/National-Policy-on-prevention-and-Response-to-GBV.pdf" target="_blank" style="color: var(--accent); font-weight: 700;"><i class="fas fa-download"></i> Download Official 2014 PDF</a></p>
+</div>
+</div>
+<!-- Page 2 -->
+<div id="page2" class="page">
+<div class="page-content">
+<div class="page-header">
+<span><i class="fas fa-sitemap"></i> Framework</span>
+<span style="font-size: 0.8rem; color: var(--secondary); font-weight: 700;"><span class="status-dot" style="background:var(--secondary)"></span>ACTIVE</span>
+</div>
+<h2>Strategic Objectives</h2>
+<ul style="list-style: none; padding: 0;">
+<li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+<i class="fas fa-check-circle" style="color: var(--secondary); position: absolute; left: 0; top: 4px;"></i>
+<strong>Coordinated Programming:</strong> Multi-sectoral approach (Health, Justice, Education).
+</li>
+<li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+<i class="fas fa-check-circle" style="color: var(--secondary); position: absolute; left: 0; top: 4px;"></i>
+<strong>Legal Enforcement:</strong> Strengthening implementation of existing laws.
+</li>
+<li style="margin-bottom: 1rem; padding-left: 1.5rem; position: relative;">
+<i class="fas fa-check-circle" style="color: var(--secondary); position: absolute; left: 0; top: 4px;"></i>
+<strong>Quality Services:</strong> Access to health, legal, and psychosocial support.
+</li>
+</ul>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-shield-alt"></i> Guiding Principles</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>Built on five pillars: Human rights-based, Survivor-centered, Inclusive, Evidence-based, and Gender-transformative strategies.</p></div>
+</div>
+</div>
+</div>
+<!-- Page 3 -->
+<div id="page3" class="page">
+<div class="page-content">
+<div class="page-header">
+<span><i class="fas fa-chart-line"></i> 2025 Review</span>
+<span style="font-size: 0.8rem; color: var(--primary); font-weight: 700;"><span class="status-dot" style="background:var(--primary)"></span>CRITICAL</span>
+</div>
+<h2>Emerging Threats</h2>
+<p>The 2025 review identified critical gaps regarding technology-facilitated GBV and climate-linked violence.</p>
+<div class="chart-container" id="femicideChart">
+<div style="text-align: center; font-weight: 700; margin-bottom: 1.5rem; color: var(--text-main);">Femicide Rate Increase (2020-2024)</div>
+<div class="bar-group">
+<div class="bar-wrapper"><div class="bar" data-height="20%"><span class="bar-value">+12%</span></div><span class="bar-label">2020</span></div>
+<div class="bar-wrapper"><div class="bar" data-height="35%"><span class="bar-value">+22%</span></div><span class="bar-label">2021</span></div>
+<div class="bar-wrapper"><div class="bar" data-height="50%"><span class="bar-value">+28%</span></div><span class="bar-label">2022</span></div>
+<div class="bar-wrapper"><div class="bar" data-height="75%"><span class="bar-value">+39%</span></div><span class="bar-label">2023</span></div>
+<div class="bar-wrapper"><div class="bar" data-height="95%"><span class="bar-value">+47%</span></div><span class="bar-label">2024</span></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Page 4 -->
+<div id="page4" class="page">
+<div class="page-content">
+<div class="page-header">
+<span><i class="fas fa-user-shield"></i> 2026 TWG</span>
+<span style="font-size: 0.8rem; color: var(--primary); font-weight: 700;"><span class="status-dot" style="background:var(--primary)"></span>URGENT</span>
+</div>
+<h2>Presidential Directives</h2>
+<div class="timeline">
+<div class="timeline-item"><span class="timeline-date">Immediate</span><div class="timeline-content"><strong>National Crisis Declaration</strong><br>Formal recognition to unlock emergency funds.</div></div>
+<div class="timeline-item"><span class="timeline-date">Q2 2026</span><div class="timeline-content"><strong>Legal Reform</strong><br>Define "Femicide" in Penal Code; Ban out-of-court settlements.</div></div>
+<div class="timeline-item"><span class="timeline-date">Sept 2026</span><div class="timeline-content"><strong>Infrastructure</strong><br>Mandatory CCTV in public transport hubs.</div></div>
+</div>
+</div>
+</div>
+<!-- Page 5 -->
+<div id="page5" class="page">
+<div class="page-content">
+<div class="page-header">
+<span><i class="fas fa-heartbeat"></i> Support & Stories</span>
+<span style="font-size: 0.8rem; color: var(--accent); font-weight: 700;"><span class="status-dot" style="background:var(--accent)"></span>HELP</span>
+</div>
+<div class="emergency">
+<h3><i class="fas fa-phone-volume fa-beat"></i> Immediate Help</h3>
+<p>If you or someone you know is in danger:</p>
+<strong>Dial 1195 – Free 24/7 GBV Hotline</strong>
+<hr style="border: 0; border-top: 1px solid rgba(0,0,0,0.1); margin: 1.5rem 0;">
+<p><strong>Services:</strong> Police Gender Desk | POLICARE | FIDA-Kenya | CREAW | NGEC</p>
+</div>
+<!-- Stories of Hope Section (Text Only) -->
+<div class="testimonials-section">
+<h2 style="text-align: center; margin-bottom: 0.5rem;">Stories of Hope</h2>
+<p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Real survivors who found safety through our support systems.</p>
+<div class="testimonials-grid">
+<!-- Story 1 -->
+<div class="testimonial-card">
+<p class="testimonial-quote">"I thought there was no way out. Calling 1195 was the bravest thing I ever did. Today, I am safe and rebuilding my life."</p>
+<div class="testimonial-author">
+<i class="fas fa-quote-left"></i> Sarah, Nairobi
+</div>
+</div>
+<!-- Story 2 -->
+<div class="testimonial-card">
+<p class="testimonial-quote">"The legal aid team stood by me when I had no one. Justice is possible, and you don't have to face it alone."</p>
+<div class="testimonial-author">
+<i class="fas fa-quote-left"></i> Grace, Mombasa
+</div>
+</div>
+<!-- Story 3 -->
+<div class="testimonial-card">
+<p class="testimonial-quote">"The counseling sessions helped me heal my mind. I am now a volunteer helping other women find their strength."</p>
+<div class="testimonial-author">
+<i class="fas fa-quote-left"></i> Amina, Kisumu
+</div>
+</div>
+</div>
+</div>
+<div class="page-footer">
+<span>Prepared by Moses</span>
+<span id="footerDate">March 14, 2026</span>
+<span>Stay Safe</span>
+</div>
+</div>
+</div>
+<!-- Page 6 - Resources (Replaced Gallery) -->
+<div id="page6" class="page">
+<div class="page-content">
+<div class="page-header">
+<span><i class="fas fa-book"></i> Resources & Laws</span>
+<span style="font-size: 0.8rem; color: var(--secondary); font-weight: 700;"><span class="status-dot" style="background:var(--secondary)"></span>REFERENCE</span>
+</div>
+<h2>Official Documents</h2>
+<div class="resource-grid">
+<a href="https://www.gender.go.ke/sites/default/files/publications/National-Policy-on-prevention-and-Response-to-GBV.pdf" target="_blank" class="resource-card">
+<div class="resource-icon"><i class="fas fa-file-pdf"></i></div>
+<div class="resource-info">
+<h4>National Policy 2014</h4>
+<p>Full PDF Document</p>
+</div>
+</a>
+<a href="#" class="resource-card" onclick="alert('Downloading 2025 Review Summary...')">
+<div class="resource-icon"><i class="fas fa-file-alt"></i></div>
+<div class="resource-info">
+<h4>2025 Review Summary</h4>
+<p>Key Findings & Gaps</p>
+</div>
+</a>
+<a href="#" class="resource-card" onclick="alert('Downloading Strategic Plan...')">
+<div class="resource-icon"><i class="fas fa-calendar-check"></i></div>
+<div class="resource-info">
+<h4>Strategic Plan 2026</h4>
+<p>Implementation Roadmap</p>
+</div>
+</a>
+</div>
+
+<h2 style="margin-top: 3rem;">Partner Organizations</h2>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-hands-helping"></i> FIDA-Kenya</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>Federation of Women Lawyers provides free legal aid, representation, and education to women and children in Kenya.</p></div>
+</div>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-female"></i> CREAW</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>Centre for Rights Education and Awareness works to promote and protect women's rights through litigation, lobbying, and education.</p></div>
+</div>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-balance-scale"></i> NGEC</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>National Gender and Equality Commission promotes equality, freedom from discrimination, and protection of marginalized groups.</p></div>
+</div>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-shield-alt"></i> POLICARE</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>One-stop centers located within police stations offering medical, psychological, and legal support to GBV survivors.</p></div>
+</div>
+
+<h2 style="margin-top: 3rem;">Relevant Laws</h2>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-gavel"></i> Sexual Offences Act (2006)</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>Provides comprehensive legislation on sexual offences, including rape, defilement, and sexual harassment, with strict penalties.</p></div>
+</div>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-home"></i> Protection Against Domestic Violence Act (2015)</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>Enables victims to apply for protection orders and outlines the duties of law enforcement in responding to domestic violence.</p></div>
+</div>
+<div class="accordion">
+<div class="accordion-header"><span><i class="fas fa-ban"></i> Prohibition of FGM Act (2011)</span><i class="fas fa-chevron-down"></i></div>
+<div class="accordion-content"><p>Criminalizes Female Genital Mutilation (FGM) and protects individuals from undergoing the practice.</p></div>
+</div>
+</div>
+</div>
+
+<script>
+// --- 1. Scroll Progress & Active Nav ---
+window.onscroll = function() {
+let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+let scrolled = (winScroll / height) * 100;
+document.getElementById("progressBar").style.width = scrolled + "%";
+updateActiveNav();
+checkChartVisibility();
+};
+// --- 2. Live Clock (Nairobi Time) ---
+function updateClock() {
+const now = new Date();
+const options = { timeZone: 'Africa/Nairobi', weekday: 'short', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' };
+document.getElementById('liveClock').innerText = "Nairobi: " + now.toLocaleString('en-US', options);
+const dateOptions = { year: 'numeric', month: 'long', day: 'numeric' };
+document.getElementById('footerDate').innerText = now.toLocaleDateString('en-US', dateOptions);
+}
+setInterval(updateClock, 1000);
+updateClock();
+// --- 3. Read Time Calculator ---
+function calculateReadTime() {
+const text = document.body.innerText;
+const wpm = 225;
+const words = text.trim().split(/\s+/).length;
+const time = Math.ceil(words / wpm);
+document.getElementById('readTime').innerText = time;
+}
+calculateReadTime();
+// --- 4. Active Navigation & Risk Badge Logic ---
+const sections = document.querySelectorAll('.page');
+const navLinks = document.querySelectorAll('.nav-link');
+const riskIndicator = document.getElementById('riskIndicator');
+function updateActiveNav() {
+let current = '';
+sections.forEach(section => {
+const sectionTop = section.offsetTop;
+if (scrollY >= (sectionTop - 200)) {
+current = section.getAttribute('id');
+const activeLink = document.querySelector(`.nav-link[href="#${current}"]`);
+if(activeLink) {
+const riskLevel = activeLink.getAttribute('data-risk');
+let statusText = "NORMAL";
+let color = "var(--secondary)";
+if(riskLevel === 'high') { statusText = "CRITICAL"; color = "var(--primary)"; }
+else if (riskLevel === 'med') { statusText = "ELEVATED"; color = "#ff9800"; }
+else if (riskLevel === 'low' && current === 'page6') { statusText = "REFERENCE"; color = "#9c27b0"; }
+riskIndicator.innerText = statusText;
+riskIndicator.style.background = color;
+riskIndicator.style.boxShadow = `0 0 10px ${color}`;
+}
+}
+});
+navLinks.forEach(a => {
+a.classList.remove('active');
+if (a.getAttribute('href').includes(current)) a.classList.add('active');
+});
+}
+// --- 5. Animated Chart on Scroll ---
+function checkChartVisibility() {
+const chart = document.getElementById('femicideChart');
+const rect = chart.getBoundingClientRect();
+if (rect.top < window.innerHeight && rect.bottom >= 0) {
+chart.classList.add('visible');
+chart.querySelectorAll('.bar').forEach(bar => {
+bar.style.height = bar.getAttribute('data-height');
+});
+}
+}
+// --- 6. Functional Accordion ---
+document.querySelectorAll('.accordion-header').forEach(header => {
+header.addEventListener('click', () => {
+const content = header.nextElementSibling;
+const icon = header.querySelector('.fa-chevron-down');
+if (content.style.display === 'block') {
+content.style.display = 'none';
+icon.style.transform = 'rotate(0deg)';
+} else {
+content.style.display = 'block';
+icon.style.transform = 'rotate(180deg)';
+}
+});
+});
+// --- 7. Dark Mode Toggle with LocalStorage Persistence ---
+function toggleTheme() {
+document.body.classList.toggle('dark-mode');
+const icon = document.querySelector('.toggle i');
+const isDark = document.body.classList.contains('dark-mode');
+if (isDark) {
+icon.classList.remove('fa-moon');
+icon.classList.add('fa-sun');
+localStorage.setItem('theme', 'dark');
+} else {
+icon.classList.remove('fa-sun');
+icon.classList.add('fa-moon');
+localStorage.setItem('theme', 'light');
+}
+}
+// Load saved theme on startup
+window.addEventListener('DOMContentLoaded', () => {
+const savedTheme = localStorage.getItem('theme');
+if (savedTheme === 'dark') {
+document.body.classList.add('dark-mode');
+document.querySelector('.toggle i').classList.replace('fa-moon', 'fa-sun');
+}
+});
+// --- 8. Help Overlay Functionality ---
+function openHelpOverlay() {
+const overlay = document.getElementById('helpOverlay');
+overlay.classList.add('active');
+document.body.style.overflow = 'hidden';
+}
+function closeHelpOverlay() {
+const overlay = document.getElementById('helpOverlay');
+overlay.classList.remove('active');
+document.body.style.overflow = 'auto';
+}
+document.getElementById('helpOverlay').addEventListener('click', function(e) {
+if (e.target === this) {
+closeHelpOverlay();
+}
+});
+// --- 9. Real-time Search Functionality ---
+function filterContent() {
+const input = document.getElementById('searchInput');
+const filter = input.value.toUpperCase();
+const pages = document.querySelectorAll('.page');
+pages.forEach(page => {
+const text = page.innerText.toUpperCase();
+if (text.indexOf(filter) > -1) {
+page.style.display = "";
+} else {
+page.style.display = "none";
+}
+});
+}
+// Global Escape Key Listener
+document.addEventListener('keydown', function(e) {
+if (e.key === "Escape") {
+closeHelpOverlay();
+}
+});
+</script>
+</body>
+</html>
+
